@@ -31,6 +31,7 @@ public class ThermostatCategory extends Category implements ThermostatModelListe
 	private View fanModeField;
 	private View holdModeField;
 	private View systemModeField;
+	private View furnaceStateField;
 	
 	public ThermostatCategory(Context context, ThermostatModel thermostatModel, DisplayMetrics displayMetrics, ExecutorService executor) {
 		super(context, displayMetrics, executor);
@@ -128,9 +129,12 @@ public class ThermostatCategory extends Category implements ThermostatModelListe
 		};
 		systemModeField = createLabelAndChoiceView(getContext().getString(R.string.TEMPERATURE_SYSTEM_MODE),
 				SYSTEM_MODES, systemModeLabel, exec);
+		
+		furnaceStateField = createLabelAndTextView(getContext().getString(R.string.TEMPERATURE_FURNACE_STATE),
+				getFurnaceStateText());
 
 		return new View[] { currentTemperatureField, minTempChoiceField, maxTempChoiceField, fanModeField,
-				holdModeField, systemModeField };
+				holdModeField, systemModeField, furnaceStateField };
 	}
 
 	@Override
@@ -178,7 +182,14 @@ public class ThermostatCategory extends Category implements ThermostatModelListe
 		    	
 		    	EnumLabel systemModeLabel = EnumLabel.getEnumLabel(SYSTEM_MODES, thermostatModel.getSystemMode());
 		    	setLabelAndChoiceView(systemModeField, systemModeLabel);
+		    	setLabelAndTextView(furnaceStateField, getFurnaceStateText());
 		    }
 		});	
+	}
+
+	private String getFurnaceStateText() {
+		return thermostatModel.isFurnaceRunning()
+				? getContext().getString(R.string.TEMPERATURE_FURNACE_RUNNING)
+				: getContext().getString(R.string.TEMPERATURE_FURNACE_NOT_RUNNING);
 	}
 }

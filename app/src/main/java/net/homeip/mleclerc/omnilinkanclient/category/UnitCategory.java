@@ -19,6 +19,7 @@ import android.util.DisplayMetrics;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -56,6 +57,7 @@ public class UnitCategory extends Category implements UnitModelListener {
 
 	private UnitModel unitModel;
 	private View[] unitRows;
+	private ImageView[] unitStatusIcons;
 	private Button[] unitPowerButtons;
 	private MySpinner[] unitIntensitySpinners;
 	private UnitControl[] unitConditions;
@@ -75,6 +77,7 @@ public class UnitCategory extends Category implements UnitModelListener {
 	public View[] getViews() {
 		int unitCount = unitModel.getUnitCount();
 		unitRows = new View[unitCount];
+		unitStatusIcons = new ImageView[unitCount];
 		unitPowerButtons = new Button[unitCount];
 		unitIntensitySpinners = new MySpinner[unitCount];
 		unitConditions = new UnitControl[unitCount];
@@ -88,16 +91,10 @@ public class UnitCategory extends Category implements UnitModelListener {
 			String unitConditionLabel = getUnitConditionLabel(unitCondition);
 			Execution powerExec = new Execution() {
 				public boolean execute(Object selection) throws ModelException {
-					String buttonText = (String) selection;
-
-					// Toggle unit condition: ON->OFF, OFF->ON
-					UnitControl newUnitCondition =
-							(buttonText.equals(getContext().getString(R.string.UNIT_CONDITION_OFF)))
-									? UnitControl.LEVEL_100 : UnitControl.OFF;
+					UnitControl currentCondition = unitConditions[unitIndex];
+					UnitControl newUnitCondition = isUnitOn(currentCondition) ? UnitControl.OFF : UnitControl.LEVEL_100;
 					
-					// Set the new condition on the unit itself
 					if (unitModel.setUnitControl(unitNumber, newUnitCondition)) {
-						// Update unit condition in view
 						unitStatusChanged(unitIndex, newUnitCondition);
 						
 						return true;
@@ -132,6 +129,25 @@ public class UnitCategory extends Category implements UnitModelListener {
 			controlsParams.addRule(RelativeLayout.CENTER_VERTICAL);
 			controlsLayout.setLayoutParams(controlsParams);
 
+			LinearLayout unitInfoLayout = new LinearLayout(getContext());
+			unitInfoLayout.setOrientation(LinearLayout.HORIZONTAL);
+			unitInfoLayout.setGravity(android.view.Gravity.CENTER_VERTICAL);
+			RelativeLayout.LayoutParams unitInfoParams = new RelativeLayout.LayoutParams(
+					RelativeLayout.LayoutParams.MATCH_PARENT,
+					RelativeLayout.LayoutParams.WRAP_CONTENT);
+			unitInfoParams.addRule(RelativeLayout.ALIGN_PARENT_START);
+			unitInfoParams.addRule(RelativeLayout.CENTER_VERTICAL);
+			unitInfoParams.addRule(RelativeLayout.START_OF, controlsLayout.getId());
+			unitInfoParams.setMargins(0, 0, dp(8), 0);
+			unitInfoLayout.setLayoutParams(unitInfoParams);
+
+			ImageView statusIcon = new ImageView(getContext());
+			statusIcon.setImageResource(R.drawable.ic_lightbulb);
+			LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(dp(18), dp(18));
+			iconParams.setMargins(0, 0, dp(6), 0);
+			statusIcon.setLayoutParams(iconParams);
+			setUnitIconColor(statusIcon, unitCondition);
+
 			TextView unitLabel = new TextView(getContext());
 			unitLabel.setText(MessageFormat.format(getContext().getString(R.string.UNIT_NAME), new Object[] {Integer.valueOf(unitNumber), unitName}));
 			unitLabel.setTextColor(ContextCompat.getColor(getContext(), R.color.md_web_header_text));
@@ -139,13 +155,10 @@ public class UnitCategory extends Category implements UnitModelListener {
 			unitLabel.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
 			unitLabel.setSingleLine(true);
 			unitLabel.setEllipsize(TextUtils.TruncateAt.END);
-			RelativeLayout.LayoutParams labelParams = new RelativeLayout.LayoutParams(
-					RelativeLayout.LayoutParams.MATCH_PARENT,
-					RelativeLayout.LayoutParams.WRAP_CONTENT);
-			labelParams.addRule(RelativeLayout.ALIGN_PARENT_START);
-			labelParams.addRule(RelativeLayout.CENTER_VERTICAL);
-			labelParams.addRule(RelativeLayout.START_OF, controlsLayout.getId());
-			labelParams.setMargins(0, 0, dp(8), 0);
+			LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(
+					0,
+					LinearLayout.LayoutParams.WRAP_CONTENT,
+					1f);
 			unitLabel.setLayoutParams(labelParams);
 
 			Button powerButton = new Button(getContext());
@@ -181,13 +194,16 @@ public class UnitCategory extends Category implements UnitModelListener {
 					LinearLayout.LayoutParams.WRAP_CONTENT,
 					LinearLayout.LayoutParams.WRAP_CONTENT);
 			intensitySpinner.setLayoutParams(spinnerParams);
-
+			
+			unitInfoLayout.addView(statusIcon);
+			unitInfoLayout.addView(unitLabel);
 			controlsLayout.addView(powerButton);
 			controlsLayout.addView(intensitySpinner);
-			row.addView(unitLabel);
+			row.addView(unitInfoLayout);
 			row.addView(controlsLayout);
 
 			unitRows[i] = row;
+			unitStatusIcons[i] = statusIcon;
 			unitPowerButtons[i] = powerButton;
 			unitIntensitySpinners[i] = intensitySpinner;
 			allViews.add(row);
@@ -230,8 +246,10 @@ public class UnitCategory extends Category implements UnitModelListener {
 		    {
 		    	unitConditions[index] = unitCondition;
 				String unitConditionLabel = getUnitConditionLabel(unitCondition);
+				ImageView statusIcon = unitStatusIcons[index];
 				Button powerButton = unitPowerButtons[index];
 				MySpinner intensitySpinner = unitIntensitySpinners[index];
+				setUnitIconColor(statusIcon, unitCondition);
 				powerButton.setText(unitConditionLabel);
 				setSpinnerIntensity(intensitySpinner, getUnitIntensity(unitCondition));
 		    }
@@ -264,6 +282,10 @@ public class UnitCategory extends Category implements UnitModelListener {
 		return 0;
 	}
 
+	private boolean isUnitOn(UnitControl unitCondition) {
+		return getUnitIntensity(unitCondition) > 0;
+	}
+
 	private UnitControl getConditionForIntensity(int intensity) {
 		if (intensity <= 0) {
 			return UnitControl.OFF;
@@ -291,6 +313,14 @@ public class UnitCategory extends Category implements UnitModelListener {
 		layout.setBackgroundResource(R.drawable.weblink_row_background);
 		layout.setPadding(dp(6), dp(4), dp(6), dp(4));
 		return layout;
+	}
+
+	private void setUnitIconColor(ImageView icon, UnitControl unitCondition) {
+		if (icon == null) {
+			return;
+		}
+		int colorRes = isUnitOn(unitCondition) ? R.color.md_unit_icon_on : R.color.md_unit_icon_off;
+		icon.setColorFilter(ContextCompat.getColor(getContext(), colorRes));
 	}
 
 	private void setSpinnerIntensity(MySpinner spinner, int intensity) {

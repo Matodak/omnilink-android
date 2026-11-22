@@ -295,6 +295,74 @@ public abstract class Category {
 
 		return layout;
 	}
+	
+	protected View createLabelAndTwoButtonsView(String label, String buttonText1, OnClickListener onClickListener1, String buttonText2,
+			Execution execution2) {
+		RelativeLayout layout = new RelativeLayout(getContext());
+		applyRowChrome(layout);
+
+		TextView labelView = new TextView(getContext());
+		labelView.setText(label);
+		styleLabel(labelView);
+		RelativeLayout.LayoutParams labelLayoutParams = new RelativeLayout.LayoutParams(
+				RelativeLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
+		labelLayoutParams.setMargins(0, dp(4), 0, dp(4));
+		labelView.setLayoutParams(labelLayoutParams);
+		layout.addView(labelView);
+
+		LinearLayout buttonLayout = new LinearLayout(getContext());
+		RelativeLayout.LayoutParams buttonLayoutParams = new RelativeLayout.LayoutParams(
+				RelativeLayout.LayoutParams.WRAP_CONTENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
+		buttonLayoutParams.addRule(RelativeLayout.ALIGN_PARENT_END);
+		buttonLayout.setLayoutParams(buttonLayoutParams);
+		layout.addView(buttonLayout);
+
+		Button button1 = new Button(getContext());
+		button1.setText(buttonText1);
+		button1.setIncludeFontPadding(false);
+		styleActionButton(button1);
+		LinearLayout.LayoutParams buttonLayoutParams1 = new LinearLayout.LayoutParams(
+				LinearLayout.LayoutParams.WRAP_CONTENT, buttonHeight);
+		button1.setLayoutParams(buttonLayoutParams1);
+		button1.setOnClickListener(onClickListener1);
+		buttonLayout.addView(button1);
+
+		Button button2 = new Button(getContext());
+		button2.setText(buttonText2);
+		button2.setIncludeFontPadding(false);
+		styleActionButton(button2);
+		LinearLayout.LayoutParams buttonLayoutParams2 = new LinearLayout.LayoutParams(
+				LinearLayout.LayoutParams.WRAP_CONTENT, buttonHeight);
+		buttonLayoutParams2.setMargins(dp(6), 0, 0, 0);
+		button2.setLayoutParams(buttonLayoutParams2);
+		button2.setOnClickListener(new ButtonOnClickListenerImpl(execution2));
+		buttonLayout.addView(button2);
+
+		return layout;
+	}
+
+	@SuppressWarnings("unchecked")
+	protected void executeAction(final Execution execution, final Object selection) {
+		progressDialog.show();
+		execution.preExecute();
+		executor.execute(() -> {
+			boolean success;
+			try {
+				success = execution.execute(selection);
+			} catch (ModelException ex) {
+				success = false;
+			}
+			final boolean result = success;
+			runOnUiThread(() -> {
+				execution.postExecute(result);
+				progressDialog.dismiss();
+				if (execution.isDisplayToast()) {
+					int resourceKey = result ? R.string.EXECUTION_SUCCESS : R.string.EXECUTION_FAILURE;
+					Toast.makeText(getContext(), resourceKey, Toast.LENGTH_SHORT).show();
+				}
+			});
+		});
+	}
 
 	protected View createCheckBoxAndTextView(String label, boolean checked, Execution execution, String text) {
 		RelativeLayout layout = new RelativeLayout(getContext());
@@ -378,24 +446,7 @@ public abstract class Category {
 		@Override
 		public void onClick(View view) {
 			final Button button = (Button) view;
-			progressDialog.show();
-			execution.preExecute();
-			executor.execute(() -> {
-				boolean success;
-				try {
-					success = execution.execute(button.getText().toString());
-				} catch (ModelException e) {
-					success = false;
-				}
-				final boolean result = success;
-				runOnUiThread(() -> {
-					execution.postExecute(result);
-					progressDialog.dismiss();
-					if (execution.isDisplayToast()) {
-						displayToast(result);
-					}
-				});
-			});
+			executeAction(execution, button.getText().toString());
 		}
 	};
 

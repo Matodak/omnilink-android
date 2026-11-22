@@ -61,6 +61,11 @@ public class ThermostatModelImpl extends BaseModelImpl implements ThermostatMode
 	public SystemMode getSystemMode() {
 		return convert(cachedThermostatStatus.systemMode, SystemMode.class);
 	}
+
+	@Override
+	public boolean isFurnaceRunning() {
+		return false;
+	}
 	
 	@Override
 	public boolean isLoaded() {

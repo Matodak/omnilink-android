@@ -43,6 +43,8 @@
 	<string name="SECURITY_ACTIONS">Security</string>
 	<string name="SECURITY_ACTION_ARM">Arm</string>
 	<string name="SECURITY_ACTION_DISARM">Disarm</string>
+	<string name="SECURITY_ZONE_ACTION_BYPASS">Bypass</string>
+	<string name="SECURITY_ZONE_ACTION_RESTORE">Restore</string>
 	<string name="SYSTEM_ALL_UNITS">All Units</string>
 	<string name="SYSTEM_ALL_UNITS_OFF">Off</string>
 	<string name="SYSTEM_ALL_UNITS_ON">On</string>
@@ -65,6 +67,9 @@
 	<string name="TEMPERATURE_SYSTEM_MODE_EMERGENCY_HEAT">Emergency Heat</string>
 	<string name="TEMPERATURE_SYSTEM_MODE_HEAT">Heat</string>
 	<string name="TEMPERATURE_SYSTEM_MODE_OFF">Off</string>
+	<string name="TEMPERATURE_FURNACE_STATE">Furnace State</string>
+	<string name="TEMPERATURE_FURNACE_RUNNING">Running</string>
+	<string name="TEMPERATURE_FURNACE_NOT_RUNNING">Not Running</string>
 	<string name="MESSAGE_ACTION_CLEAR">Off</string>
 	<string name="MESSAGE_ACTION_LOG">Log</string>
 	<string name="MESSAGE_ACTION_PLAY">Call {0}</string>

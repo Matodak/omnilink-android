@@ -9,6 +9,11 @@ import net.homeip.mleclerc.omnilink.enumeration.FanModeEnum;
 import net.homeip.mleclerc.omnilink.enumeration.HoldModeEnum;
 import net.homeip.mleclerc.omnilink.enumeration.ObjectTypeEnum;
 import net.homeip.mleclerc.omnilink.enumeration.SystemModeEnum;
+import net.homeip.mleclerc.omnilink.enumeration.ThermostatHCHDStatusEnum;
+import net.homeip.mleclerc.omnilink.message.ExtendedObjectStatusReport;
+import net.homeip.mleclerc.omnilink.message.ExtendedObjectStatusRequest;
+import net.homeip.mleclerc.omnilink.message.ExtendedThermostatStatusReport;
+import net.homeip.mleclerc.omnilink.message.ExtendedThermostatStatusReport.ExtendedThermostatStatusInfo;
 import net.homeip.mleclerc.omnilink.message.MessageConstants;
 import net.homeip.mleclerc.omnilink.message.ThermostatFanModeCommand;
 import net.homeip.mleclerc.omnilink.message.ThermostatHoldModeCommand;
@@ -27,6 +32,7 @@ import net.homeip.mleclerc.omnilinkanclient.model.enumeration.SystemMode;
 
 public class ThermostatModelImpl extends BaseModelImpl implements ThermostatModel, NotificationListener {
 	private ThermostatStatusInfo cachedThermostatStatus;
+	private ExtendedThermostatStatusInfo cachedExtendedThermostatStatus;
 	private Set<ThermostatModelListener> listeners = new LinkedHashSet<ThermostatModelListener>();
 
 	public ThermostatModelImpl(OmniLinkModelFactory factory) {
@@ -78,6 +84,12 @@ public class ThermostatModelImpl extends BaseModelImpl implements ThermostatMode
 	}
 
 	@Override
+	public boolean isFurnaceRunning() {
+		return cachedExtendedThermostatStatus != null
+				&& ThermostatHCHDStatusEnum.HEATING.equals(cachedExtendedThermostatStatus.getHCHDStatus());
+	}
+
+	@Override
 	public boolean isLoaded() {
 		return cachedThermostatStatus != null;
 	}
@@ -87,12 +99,14 @@ public class ThermostatModelImpl extends BaseModelImpl implements ThermostatMode
 		factory.removeNotificationListener(this);
 
 		cachedThermostatStatus = null;
+		cachedExtendedThermostatStatus = null;
 	}
 
 	@Override
 	public void load() throws ModelException {
 		try {
 			cachedThermostatStatus = getThermostatStatus();
+			cachedExtendedThermostatStatus = getExtendedThermostatStatus();
 			
 			factory.addNotificationListener(this);
 		} catch (CommunicationException ex) {
@@ -136,11 +150,25 @@ public class ThermostatModelImpl extends BaseModelImpl implements ThermostatMode
 			ThermostatStatusReport thermostatStatusReport = (ThermostatStatusReport) notification;
 			cachedThermostatStatus = (ThermostatStatusInfo) thermostatStatusReport.getInfo(MessageConstants.DEFAULT_TEMP_ZONE);
 			notifyThermostatStatusChanged();
+		} else if (notification instanceof ExtendedThermostatStatusReport) {
+			ExtendedThermostatStatusReport thermostatStatusReport = (ExtendedThermostatStatusReport) notification;
+			cachedExtendedThermostatStatus = (ExtendedThermostatStatusInfo) thermostatStatusReport.getInfo(MessageConstants.DEFAULT_TEMP_ZONE);
+			notifyThermostatStatusChanged();
 		}
 	}
 
 	private ThermostatStatusInfo getThermostatStatus() throws CommunicationException {
 		return getObjectStatus(ObjectTypeEnum.THERMOSTAT, MessageConstants.DEFAULT_TEMP_ZONE);
+	}
+
+	private ExtendedThermostatStatusInfo getExtendedThermostatStatus() throws CommunicationException {
+		ExtendedObjectStatusReport objectStatusResponse = execute(new ExtendedObjectStatusRequest(
+				ObjectTypeEnum.THERMOSTAT, MessageConstants.DEFAULT_TEMP_ZONE));
+		if (objectStatusResponse != null) {
+			return (ExtendedThermostatStatusInfo) objectStatusResponse.getObjectStatus()
+					.getInfo(MessageConstants.DEFAULT_TEMP_ZONE);
+		}
+		return null;
 	}
 	
 	private void notifyThermostatStatusChanged() {

@@ -67,6 +67,12 @@ public class ZoneModelImpl extends BaseModelImpl implements ZoneModel, Notificat
 	}
 
 	@Override
+	public boolean isZoneArmed(int index) {
+		ArmingStatusEnum armingStatusVal = cachedZonesStatus.get(index).getArmingStatus();
+		return armingStatusVal.equals(ArmingStatusEnum.ARMED);
+	}
+
+	@Override
 	public ZoneCondition getZoneCondition(int index) {
 		ZoneConditionEnum conditionVal = cachedZonesStatus.get(index).getCondition();
 		return convert(conditionVal, ZoneCondition.class);
@@ -164,7 +170,7 @@ public class ZoneModelImpl extends BaseModelImpl implements ZoneModel, Notificat
 	private void notifyZoneStatusChanged(int index) {
 		synchronized(listeners) {
 			for (ZoneModelListener listener : listeners) {
-				listener.zoneStatusChanged(index, isZoneBypassed(index), getZoneCondition(index), getLatchedAlarmStatus(index));
+				listener.zoneStatusChanged(index, isZoneBypassed(index), isZoneArmed(index), getZoneCondition(index), getLatchedAlarmStatus(index));
 			}
 		}
 	}

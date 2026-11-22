@@ -14,6 +14,8 @@ public interface ZoneModel extends Model {
 
 	boolean isZoneBypassed(int index);
 
+	boolean isZoneArmed(int index);
+
 	ZoneCondition getZoneCondition(int index);
 
 	LatchedAlarmStatus getLatchedAlarmStatus(int index);

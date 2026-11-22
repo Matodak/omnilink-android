@@ -38,4 +38,9 @@
     <color name="md_web_action_button_text">#314E95</color>
     <color name="md_web_logo_banner_bg">#E2EBF6</color>
     <color name="md_web_page_header_bg">#6699CC</color>
+    <color name="md_unit_icon_on">#FDD835</color>
+    <color name="md_unit_icon_off">#9E9E9E</color>
+    <color name="md_zone_icon_armed_secure">#D32F2F</color>
+    <color name="md_zone_icon_secure">#2E7D32</color>
+    <color name="md_zone_icon_not_secure">#9E9E9E</color>
 </resources>

@@ -45,6 +45,11 @@ public class ZoneModelImpl extends BaseModelImpl implements ZoneModel {
 		return armingStatusVal.equals(ArmingStatus.BYPASSED_BY_USER);
 	}
 
+	public boolean isZoneArmed(int index) {
+		ArmingStatus armingStatusVal = cachedZoneStatuses[index].armingStatus;
+		return armingStatusVal.equals(ArmingStatus.ARMED);
+	}
+
 	public ZoneCondition getZoneCondition(int index) {
 		return convert(cachedZoneStatuses[index].condition, ZoneCondition.class);
 	}

@@ -21,6 +21,8 @@ public interface ThermostatModel extends Model {
 
 	SystemMode getSystemMode();
 
+	boolean isFurnaceRunning();
+
 	boolean setMinTemperature(double lowSetPoint) throws ModelException;
 
 	boolean setMaxTemperature(double highSetPoint) throws ModelException;
