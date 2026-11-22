@@ -202,6 +202,7 @@ public class ZoneCategory extends Category implements ZoneModelListener, SystemM
 		RelativeLayout.LayoutParams iconParams = new RelativeLayout.LayoutParams(dp(18), dp(18));
 		iconParams.addRule(RelativeLayout.ALIGN_PARENT_START);
 		iconParams.addRule(RelativeLayout.CENTER_VERTICAL);
+		iconParams.setMargins(0, 0, dp(6), 0);
 		statusIcon.setLayoutParams(iconParams);
 		layout.addView(statusIcon);
 		mainAreaStatusIcon = statusIcon;
@@ -221,7 +222,7 @@ public class ZoneCategory extends Category implements ZoneModelListener, SystemM
 		labelView.setId(View.generateViewId());
 		labelView.setText("Main Area");
 		labelView.setTextColor(ContextCompat.getColor(getContext(), R.color.md_web_header_text));
-		labelView.setTextSize(13f);
+		labelView.setTextSize(12f);
 		labelView.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
 		labelView.setSingleLine(true);
 		labelView.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -230,18 +231,22 @@ public class ZoneCategory extends Category implements ZoneModelListener, SystemM
 		labelParams.addRule(RelativeLayout.END_OF, statusIcon.getId());
 		labelParams.addRule(RelativeLayout.START_OF, controls.getId());
 		labelParams.addRule(RelativeLayout.CENTER_VERTICAL);
-		labelParams.setMargins(dp(8), 0, dp(8), 0);
+		labelParams.setMargins(0, 0, dp(8), 0);
 		labelView.setLayoutParams(labelParams);
 		layout.addView(labelView);
 
 		mainAreaActionButton = new Button(getContext());
 		mainAreaActionButton.setIncludeFontPadding(false);
+		mainAreaActionButton.setTextSize(11f);
 		mainAreaActionButton.setBackgroundResource(R.drawable.weblink_action_button);
 		mainAreaActionButton.setTextColor(ContextCompat.getColor(getContext(), R.color.md_web_action_button_text));
 		mainAreaActionButton.setAllCaps(false);
+		mainAreaActionButton.setMinHeight(0);
+		mainAreaActionButton.setMinimumHeight(0);
+		mainAreaActionButton.setPadding(dp(8), dp(4), dp(8), dp(4));
 		LinearLayout.LayoutParams actionParams = new LinearLayout.LayoutParams(
 				LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-		actionParams.setMargins(dp(6), 0, 0, 0);
+		actionParams.setMargins(0, 0, 0, 0);
 		mainAreaActionButton.setLayoutParams(actionParams);
 		mainAreaActionButton.setOnClickListener(view -> {
 			if (isDisarmedMode(systemModel.getSecurityMode())) {
@@ -272,6 +277,7 @@ public class ZoneCategory extends Category implements ZoneModelListener, SystemM
 		RelativeLayout.LayoutParams iconParams = new RelativeLayout.LayoutParams(dp(18), dp(18));
 		iconParams.addRule(RelativeLayout.ALIGN_PARENT_START);
 		iconParams.addRule(RelativeLayout.CENTER_VERTICAL);
+		iconParams.setMargins(0, 0, dp(6), 0);
 		statusIcon.setLayoutParams(iconParams);
 		layout.addView(statusIcon);
 		zoneStatusIcons[zoneIndex] = statusIcon;
@@ -279,9 +285,13 @@ public class ZoneCategory extends Category implements ZoneModelListener, SystemM
 		Button actionButton = new Button(getContext());
 		actionButton.setId(View.generateViewId());
 		actionButton.setIncludeFontPadding(false);
+		actionButton.setTextSize(11f);
 		actionButton.setBackgroundResource(R.drawable.weblink_action_button);
 		actionButton.setTextColor(ContextCompat.getColor(getContext(), R.color.md_web_action_button_text));
 		actionButton.setAllCaps(false);
+		actionButton.setMinHeight(0);
+		actionButton.setMinimumHeight(0);
+		actionButton.setPadding(dp(8), dp(4), dp(8), dp(4));
 		RelativeLayout.LayoutParams buttonParams = new RelativeLayout.LayoutParams(
 				LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
 		buttonParams.addRule(RelativeLayout.ALIGN_PARENT_END);
@@ -297,7 +307,7 @@ public class ZoneCategory extends Category implements ZoneModelListener, SystemM
 		TextView labelView = new TextView(getContext());
 		labelView.setText(zoneLabel);
 		labelView.setTextColor(ContextCompat.getColor(getContext(), R.color.md_web_header_text));
-		labelView.setTextSize(13f);
+		labelView.setTextSize(12f);
 		labelView.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
 		labelView.setSingleLine(true);
 		labelView.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -306,7 +316,7 @@ public class ZoneCategory extends Category implements ZoneModelListener, SystemM
 		labelParams.addRule(RelativeLayout.END_OF, statusIcon.getId());
 		labelParams.addRule(RelativeLayout.START_OF, actionButton.getId());
 		labelParams.addRule(RelativeLayout.CENTER_VERTICAL);
-		labelParams.setMargins(dp(8), 0, dp(8), 0);
+		labelParams.setMargins(0, 0, dp(8), 0);
 		labelView.setLayoutParams(labelParams);
 		layout.addView(labelView);
 
