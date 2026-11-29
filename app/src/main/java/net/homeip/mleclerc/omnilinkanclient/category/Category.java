@@ -25,6 +25,7 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.CompoundButton.OnCheckedChangeListener;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -167,6 +168,78 @@ public abstract class Category {
 		layout.addView(textView);
 
 		return layout;
+	}
+
+	protected View createIconLabelAndTextView(int iconResId, String label, String text) {
+		RelativeLayout layout = new RelativeLayout(getContext());
+		applyRowChrome(layout);
+
+		ImageView iconView = new ImageView(getContext());
+		int iconId = View.generateViewId();
+		iconView.setId(iconId);
+		iconView.setImageResource(iconResId);
+		RelativeLayout.LayoutParams iconParams = new RelativeLayout.LayoutParams(dp(16), dp(16));
+		iconParams.addRule(RelativeLayout.ALIGN_PARENT_START);
+		iconParams.addRule(RelativeLayout.CENTER_VERTICAL);
+		iconView.setLayoutParams(iconParams);
+		layout.addView(iconView);
+
+		TextView labelView = new TextView(getContext());
+		int labelId = View.generateViewId();
+		labelView.setId(labelId);
+		RelativeLayout.LayoutParams labelLayoutParams = new RelativeLayout.LayoutParams(
+				LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+		labelLayoutParams.setMargins(dp(8), dp(4), 0, dp(4));
+		labelLayoutParams.addRule(RelativeLayout.END_OF, iconId);
+		labelLayoutParams.addRule(RelativeLayout.CENTER_VERTICAL);
+		labelView.setLayoutParams(labelLayoutParams);
+		labelView.setText(label);
+		styleValue(labelView);
+		layout.addView(labelView);
+
+		TextView textView = new TextView(getContext());
+		RelativeLayout.LayoutParams textLayoutParams = new RelativeLayout.LayoutParams(
+				LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+		textLayoutParams.setMargins(dp(8), dp(4), 0, dp(4));
+		textLayoutParams.addRule(RelativeLayout.ALIGN_PARENT_END);
+		textLayoutParams.addRule(RelativeLayout.CENTER_VERTICAL);
+		textLayoutParams.addRule(RelativeLayout.END_OF, labelId);
+		textView.setLayoutParams(textLayoutParams);
+		textView.setText(text);
+		styleValue(textView);
+		layout.addView(textView);
+
+		return layout;
+	}
+
+	protected View createSectionHeaderView(String title) {
+		TextView headerView = new TextView(getContext());
+		LinearLayout.LayoutParams headerLayoutParams = new LinearLayout.LayoutParams(
+				LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+		headerLayoutParams.setMargins(0, dp(1), 0, 0);
+		headerView.setLayoutParams(headerLayoutParams);
+		headerView.setBackgroundColor(ContextCompat.getColor(getContext(), R.color.md_web_row_background));
+		headerView.setPadding(dp(4), dp(3), dp(4), dp(3));
+		headerView.setText(title);
+		headerView.setTextColor(ContextCompat.getColor(getContext(), R.color.md_web_header_text));
+		headerView.setTextSize(13f);
+		headerView.setTypeface(Typeface.DEFAULT_BOLD);
+		return headerView;
+	}
+
+	protected View createPageHeaderView(String title) {
+		TextView headerView = new TextView(getContext());
+		LinearLayout.LayoutParams headerLayoutParams = new LinearLayout.LayoutParams(
+				LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+		headerLayoutParams.setMargins(0, dp(1), 0, 0);
+		headerView.setLayoutParams(headerLayoutParams);
+		headerView.setBackgroundColor(ContextCompat.getColor(getContext(), R.color.md_web_page_header_bg));
+		headerView.setPadding(dp(4), dp(3), dp(4), dp(3));
+		headerView.setText(title);
+		headerView.setTextColor(ContextCompat.getColor(getContext(), R.color.md_on_primary));
+		headerView.setTextSize(13f);
+		headerView.setTypeface(Typeface.DEFAULT_BOLD);
+		return headerView;
 	}
 
 	protected void setLabelAndTextView(View view, String text) {

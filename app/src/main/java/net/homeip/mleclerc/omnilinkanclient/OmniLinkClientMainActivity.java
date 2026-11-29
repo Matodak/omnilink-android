@@ -115,7 +115,7 @@ public class OmniLinkClientMainActivity extends AppCompatActivity implements OnS
         ZoneModel zoneModel = modelFactory.createZoneModel();
         InformationModel infoModel = modelFactory.createInformationModel();
 
-        addCategory(new SystemCategory(this, systemModel, thermostatModel, displayMetrics, executor));
+        addCategory(new SystemCategory(this, infoModel, systemModel, thermostatModel, displayMetrics, executor));
         addCategory(new ThermostatCategory(this, thermostatModel, displayMetrics, executor));
         addCategory(new ButtonCategory(this, buttonModel, displayMetrics, executor));
         addCategory(new MessageCategory(this, messageModel, infoModel, displayMetrics, executor));
