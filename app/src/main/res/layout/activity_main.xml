@@ -11,18 +11,18 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:fitsSystemWindows="true"
-        android:background="@color/md_web_logo_banner_bg">
+        android:background="@color/md_web_tab_selected_bg">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@color/md_web_logo_banner_bg"
-            android:theme="@style/ThemeOverlay.Material3.Light"
-            app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+            android:background="@color/md_web_tab_selected_bg"
+            android:theme="@style/ToolbarOverlay"
+            app:popupTheme="@style/ToolbarPopupOverlay"
             app:titleCentered="true"
-            app:titleTextColor="@color/md_web_header_text"
-            app:subtitleTextColor="@color/md_web_subtle_text"
+            app:titleTextColor="@color/md_web_tab_selected_text"
+            app:subtitleTextColor="@color/md_web_tab_selected_text"
             app:title="@string/APP_NAME" />
 
         <View

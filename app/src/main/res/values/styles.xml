@@ -20,4 +20,18 @@
         <item name="android:windowBackground">@color/md_background</item>
     </style>
 
+    <style name="ToolbarOverlay" parent="ThemeOverlay.Material3.Dark">
+        <item name="colorControlNormal">@color/md_web_tab_selected_text</item>
+        <item name="android:textColorPrimary">@color/md_web_tab_selected_text</item>
+        <item name="colorOnSurface">@color/md_web_tab_selected_text</item>
+    </style>
+
+    <style name="ToolbarPopupOverlay" parent="ThemeOverlay.Material3.Light">
+        <item name="android:colorBackground">@color/md_surface</item>
+        <item name="colorSurface">@color/md_surface</item>
+        <item name="colorOnSurface">@color/md_web_header_text</item>
+        <item name="android:textColorPrimary">@color/md_web_header_text</item>
+        <item name="android:textColorSecondary">@color/md_web_subtle_text</item>
+    </style>
+
 </resources>
