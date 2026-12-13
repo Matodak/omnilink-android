@@ -265,9 +265,6 @@ public class OmniLinkClientMainActivity extends AppCompatActivity implements OnS
 
     private void highlightSelectedCategory() {
         if (selectedCategory == null) return;
-        if (toolbar != null) {
-            toolbar.setSubtitle(selectedCategory.getName());
-        }
         for (int i = 0; i < categories.size() && i < categoryButtons.size(); i++) {
             Button button = categoryButtons.get(i);
             boolean selected = categories.get(i) == selectedCategory;

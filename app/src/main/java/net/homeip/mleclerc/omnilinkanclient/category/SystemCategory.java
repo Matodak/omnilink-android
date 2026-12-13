@@ -40,7 +40,6 @@ public class SystemCategory extends Category implements SystemModelListener {
 	@Override
 	public View[] getViews() {
 		java.util.ArrayList<View> views = new java.util.ArrayList<View>();
-		views.add(createPageHeaderView(getContext().getString(R.string.SYSTEM)));
 		views.add(createSectionHeaderView(getContext().getString(R.string.HOME_SECTION_SYSTEM_INFORMATION)));
 		views.add(createIconLabelAndTextView(R.drawable.icon_ico,
 				getContext().getString(R.string.HOME_FIELD_DATE_TIME), formatHomeDateTime(systemModel.getDate())));

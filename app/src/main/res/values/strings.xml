@@ -3,7 +3,7 @@
     <string name="category_label">Category</string>
     <string name="APP_NAME">HAI Web-Link II</string>
     <string name="TITLE_ACTIVITY_MAIN">HAI Web-Link II</string>
-    <string name="WEBLINK_HEADER_TITLE">Web-Link II - Main</string>
+    <string name="WEBLINK_HEADER_TITLE">Web-Link II</string>
     <string name="WEBLINK_HEADER_SUBTITLE">Tap a page tab to switch categories</string>
     <string name="BUTTONS">Button</string>
     <string name="SYSTEM">Home</string>

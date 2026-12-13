@@ -40,40 +40,6 @@
         android:orientation="vertical"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <LinearLayout
-            android:id="@+id/webLinkHeaderPanel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="@dimen/content_padding"
-            android:layout_marginTop="10dp"
-            android:layout_marginRight="@dimen/content_padding"
-            android:background="@color/md_web_page_header_bg"
-            android:orientation="vertical"
-            android:paddingLeft="8dp"
-            android:paddingTop="6dp"
-            android:paddingRight="8dp"
-            android:paddingBottom="6dp">
-
-            <TextView
-                android:id="@+id/webLinkPanelTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/WEBLINK_HEADER_TITLE"
-                android:textColor="@color/md_on_primary"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/webLinkPanelSubtitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="@string/WEBLINK_HEADER_SUBTITLE"
-                android:textColor="@color/md_on_primary"
-                android:textSize="11sp" />
-
-        </LinearLayout>
-
         <HorizontalScrollView
             android:id="@+id/categoryTabScroll"
             android:layout_width="match_parent"
